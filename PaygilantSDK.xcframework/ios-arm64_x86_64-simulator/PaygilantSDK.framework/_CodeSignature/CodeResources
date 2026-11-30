@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/PaygilantSDK-Swift.h</key>
 		<data>
-		Evdoii+anzGuhyR4l3zaYhFnkes=
+		ekPxEJ04wTBOXL6deqlUXUMgKr4=
 		</data>
 		<key>Headers/PaygilantSDK.h</key>
 		<data>
@@ -14,47 +14,47 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		Qmt5hSvZ3Ai+QJ375FsZWlTq3yQ=
+		qkDSTlm9VF2n6NfassWjjOC4I28=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		+4Uxp696iUveg+NkeENItMGyCWk=
+		QGxdTM+8QIBvHdBDxnJLqAtm104=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		DifnXOrDaH1O0XqJbGvjNBwF1KQ=
+		s3DA1XkWuMfoDKx+CPiy5VRPkk0=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		LaBMuJLLY27l1X9b7XcqqMs8KR8=
+		nkIikr3WA2hQXLESC6izsDeYZYM=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		DifnXOrDaH1O0XqJbGvjNBwF1KQ=
+		s3DA1XkWuMfoDKx+CPiy5VRPkk0=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		joJ/Oqxy1f1n+mvem2VALKA9W64=
+		CLlpMGfNIuNVRXDRb/ii784RKJo=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		+4Uxp696iUveg+NkeENItMGyCWk=
+		QGxdTM+8QIBvHdBDxnJLqAtm104=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		R6u5AMzbvH5vPczKz2vxiM7lY2U=
+		k+fCGVZmTl+PjCd3fcZWdIMv6Nk=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		PC1QBrIMhAGu4R4EKW5e55RYFJU=
+		whRHn/2Dm9HIxaSnthuq64S7Cms=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		R6u5AMzbvH5vPczKz2vxiM7lY2U=
+		k+fCGVZmTl+PjCd3fcZWdIMv6Nk=
 		</data>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		OMMcMwgM8HIPwC64g2vCBqMobZU=
+		8Tk9+6Z7Y8HQY48litAVuXzsdus=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -71,11 +71,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Evdoii+anzGuhyR4l3zaYhFnkes=
+			ekPxEJ04wTBOXL6deqlUXUMgKr4=
 			</data>
 			<key>hash2</key>
 			<data>
-			MBfRLgearp6ye5BdjmO/ZcQH1LUSP5Md5PKnKBj8/SI=
+			3C9TQr1frvGAWir4AapeJnFqVMZpUVo6IpyFwHWzzGs=
 			</data>
 		</dict>
 		<key>Headers/PaygilantSDK.h</key>
@@ -93,110 +93,110 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			+4Uxp696iUveg+NkeENItMGyCWk=
+			QGxdTM+8QIBvHdBDxnJLqAtm104=
 			</data>
 			<key>hash2</key>
 			<data>
-			+SZ8gmIUqyGtW29GMj2u3vHIDrq4CgVA73TChFLAH14=
+			na0bYJUtBc2fZKSL9BBwUhVIfpuUnMuCJjFIFhnythQ=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			DifnXOrDaH1O0XqJbGvjNBwF1KQ=
+			s3DA1XkWuMfoDKx+CPiy5VRPkk0=
 			</data>
 			<key>hash2</key>
 			<data>
-			AsMPEb7UpWY/416Pvnlm/A9vOa15v0fPcsv3T9yB2CM=
+			Sl0l3sbQe3OCvr3aZdq4bv1GvUp/O/T/a7XyfGTSlgo=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			LaBMuJLLY27l1X9b7XcqqMs8KR8=
+			nkIikr3WA2hQXLESC6izsDeYZYM=
 			</data>
 			<key>hash2</key>
 			<data>
-			gpM404mVbw8WhCh6XTNPf3jQImpmkilCT9CFfFC9Nuo=
+			M9RmmY8ArxarGUZX1sV2s+3Tuny4wK8V7O+1LU6K3Ok=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			DifnXOrDaH1O0XqJbGvjNBwF1KQ=
+			s3DA1XkWuMfoDKx+CPiy5VRPkk0=
 			</data>
 			<key>hash2</key>
 			<data>
-			AsMPEb7UpWY/416Pvnlm/A9vOa15v0fPcsv3T9yB2CM=
+			Sl0l3sbQe3OCvr3aZdq4bv1GvUp/O/T/a7XyfGTSlgo=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			joJ/Oqxy1f1n+mvem2VALKA9W64=
+			CLlpMGfNIuNVRXDRb/ii784RKJo=
 			</data>
 			<key>hash2</key>
 			<data>
-			J2V7fArvUMQwratOFUVURSRihqUOM8XI9WTtMWOH23o=
+			gC3TKrzNe7RmUQBM6EpQaVuuBLUsizY2/ZO+Xe3WqOc=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			+4Uxp696iUveg+NkeENItMGyCWk=
+			QGxdTM+8QIBvHdBDxnJLqAtm104=
 			</data>
 			<key>hash2</key>
 			<data>
-			+SZ8gmIUqyGtW29GMj2u3vHIDrq4CgVA73TChFLAH14=
+			na0bYJUtBc2fZKSL9BBwUhVIfpuUnMuCJjFIFhnythQ=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			R6u5AMzbvH5vPczKz2vxiM7lY2U=
+			k+fCGVZmTl+PjCd3fcZWdIMv6Nk=
 			</data>
 			<key>hash2</key>
 			<data>
-			6W8MrgiFJcln9BZUdpL6U9BsJLm7M1/GCHbJZwZYhEY=
+			HoQCUNyzp6O9SVFJF77CsLNgdqfaU3/QujdulE2U0js=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			PC1QBrIMhAGu4R4EKW5e55RYFJU=
+			whRHn/2Dm9HIxaSnthuq64S7Cms=
 			</data>
 			<key>hash2</key>
 			<data>
-			l61qpKYuW0fJw6ULSGJVycOCcx6eABJjGl+pOctbf9M=
+			CqJEdb6jGt4fz6JAsvlY2vG8sQlAWnTcU28zryY4zuQ=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			R6u5AMzbvH5vPczKz2vxiM7lY2U=
+			k+fCGVZmTl+PjCd3fcZWdIMv6Nk=
 			</data>
 			<key>hash2</key>
 			<data>
-			6W8MrgiFJcln9BZUdpL6U9BsJLm7M1/GCHbJZwZYhEY=
+			HoQCUNyzp6O9SVFJF77CsLNgdqfaU3/QujdulE2U0js=
 			</data>
 		</dict>
 		<key>Modules/PaygilantSDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			OMMcMwgM8HIPwC64g2vCBqMobZU=
+			8Tk9+6Z7Y8HQY48litAVuXzsdus=
 			</data>
 			<key>hash2</key>
 			<data>
-			2/jZXGgdzv0A/w59SAsDBDFKHmydT8lN1kDt4rOdPo0=
+			4hilwtdjTH3yKuwrqEg4D52u0fo96hGvegc/2uH6qaM=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

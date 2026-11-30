@@ -417,12 +417,17 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) FaceVerifica
 ///   <li>
 ///     ERROR_CONNECTION: Error indicating a connection issue with the server.
 ///   </li>
+///   <li>
+///     NOT_INITIALIZED: Error indicating a method was called before <code>setup</code>.
+///   </li>
 /// </ul>
 typedef SWIFT_ENUM(NSInteger, PaygilantError, open) {
   PaygilantErrorMESSAGE_SERVER_URL = 0,
   PaygilantErrorSET_APPROVE_POLICY_METHOD_TO_TRUE = 1,
   PaygilantErrorERROR_CONNECTION = 2,
   PaygilantErrorUSER_ID_IS_EMPTY = 3,
+/// A method was called before <code>PaygilantManager.shared.setup(...)</code>.
+  PaygilantErrorNOT_INITIALIZED = 4,
 };
 static NSString * _Nonnull const PaygilantErrorDomain = @"PaygilantSDK.PaygilantError";
 
@@ -487,7 +492,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 ///   </li>
 /// </ul>
 ///
-- (void)getSessionIdWithSessionIdCallback:(void (^ _Nonnull)(NSString * _Nonnull))sessionIdCallback;
+- (void)getSessionIdWithSessionIdCallback:(void (^ _Nonnull)(NSString * _Nonnull))sessionIdCallback SWIFT_DEPRECATED_MSG("Use `getSessionId(success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
 /// After the initialize and approve policy process.
 /// <ul>
 ///   <li>
@@ -496,8 +501,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 /// </ul>
 /// \param approvePolicy approvePolicy ,default: true
 ///
-- (void)setApprovePolicy:(BOOL)approvePolicy;
-- (void)logout SWIFT_DEPRECATED_MSG("If using Client Session ID, use `setClientSessionId(_:callback:)` instead.");
+- (void)setApprovePolicy:(BOOL)approvePolicy SWIFT_DEPRECATED_MSG("Use `setApprovePolicy(_:success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
+- (void)logout SWIFT_DEPRECATED_MSG("Use `logout(success:failure:)` instead, or `setClientSessionId(_:success:failure:)` if you manage client session ids. It reports NOT_INITIALIZED and the policy error like Android.");
 /// checking if our status isApprovePolicy
 ///
 /// returns:
@@ -556,8 +561,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 ///   <li>
 ///   </li>
 /// </ul>
-- (void)askPaygilantPermissions;
-- (void)setClientSessionId:(NSString * _Nonnull)clientSessionId callback:(void (^ _Nonnull)(NSString * _Nonnull))callback;
+- (void)askPaygilantPermissions SWIFT_DEPRECATED_MSG("Use `askPaygilantPermissions(success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
+- (void)setClientSessionId:(NSString * _Nonnull)clientSessionId callback:(void (^ _Nonnull)(NSString * _Nonnull))callback SWIFT_DEPRECATED_MSG("Use `setClientSessionId(_:success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
 /// Starts the user verification flow. Throws on precondition failures.
 /// \param viewController the UIViewController to present the WebView/ASWebAuthenticationSession.
 ///
@@ -576,10 +581,29 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 ///     <code>PaygilantError.ERROR_CONNECTION </code>if setApprovePolicy method to true.
 ///   </li>
 ///   <li>
-///     <code>PaygilantError.USER_ID_IS_EMPTY </code>if userId is empty.
+///     <code>PaygilantError.USER_ID_IS_EMPTY </code>if userId is nil or empty.
+///   </li>
+///   <li>
+///     <code>PaygilantError.NOT_INITIALIZED</code> if <code>setup</code> was not called yet.
 ///   </li>
 /// </ul>
-- (BOOL)startUserVerificationFrom:(UIViewController * _Nonnull)viewController userId:(NSString * _Nonnull)userId error:(NSError * _Nullable * _Nullable)error callback:(void (^ _Nonnull)(BOOL))callback;
+- (BOOL)startUserVerificationFrom:(UIViewController * _Nonnull)viewController userId:(NSString * _Nullable)userId error:(NSError * _Nullable * _Nullable)error callback:(void (^ _Nonnull)(BOOL))callback;
+@end
+
+@class NSError;
+@interface PaygilantManager (SWIFT_EXTENSION(PaygilantSDK))
+/// true after <code>setup</code> ran with a non-empty server URL.
+@property (nonatomic, readonly) BOOL isInitialized;
+/// Marks the privacy policy as approved. Needs <code>setup</code> first: it also starts the first session and the permission request.
+- (void)setApprovePolicy:(BOOL)approvePolicy success:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Asks the Paygilant permissions. With the policy not approved the request waits until it is approved, like before.
+- (void)askPaygilantPermissionsWithSuccess:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Starts a new session. Fails with the policy error when the policy is not approved.
+- (void)logoutWithSuccess:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Returns the session id in <code>success</code>. A connection problem still arrives in <code>success</code> as <code>no_session_id</code>.
+- (void)getSessionIdWithSuccess:(void (^ _Nonnull)(NSString * _Nonnull))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Sends the client session id and returns the validated session id in <code>success</code> (<code>no_session_id</code> on a problem).
+- (void)setClientSessionId:(NSString * _Nonnull)clientSessionId success:(void (^ _Nonnull)(NSString * _Nonnull))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
 @end
 
 #endif // defined(__OBJC__)
@@ -1009,12 +1033,17 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, readonly, strong) FaceVerifica
 ///   <li>
 ///     ERROR_CONNECTION: Error indicating a connection issue with the server.
 ///   </li>
+///   <li>
+///     NOT_INITIALIZED: Error indicating a method was called before <code>setup</code>.
+///   </li>
 /// </ul>
 typedef SWIFT_ENUM(NSInteger, PaygilantError, open) {
   PaygilantErrorMESSAGE_SERVER_URL = 0,
   PaygilantErrorSET_APPROVE_POLICY_METHOD_TO_TRUE = 1,
   PaygilantErrorERROR_CONNECTION = 2,
   PaygilantErrorUSER_ID_IS_EMPTY = 3,
+/// A method was called before <code>PaygilantManager.shared.setup(...)</code>.
+  PaygilantErrorNOT_INITIALIZED = 4,
 };
 static NSString * _Nonnull const PaygilantErrorDomain = @"PaygilantSDK.PaygilantError";
 
@@ -1079,7 +1108,7 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 ///   </li>
 /// </ul>
 ///
-- (void)getSessionIdWithSessionIdCallback:(void (^ _Nonnull)(NSString * _Nonnull))sessionIdCallback;
+- (void)getSessionIdWithSessionIdCallback:(void (^ _Nonnull)(NSString * _Nonnull))sessionIdCallback SWIFT_DEPRECATED_MSG("Use `getSessionId(success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
 /// After the initialize and approve policy process.
 /// <ul>
 ///   <li>
@@ -1088,8 +1117,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 /// </ul>
 /// \param approvePolicy approvePolicy ,default: true
 ///
-- (void)setApprovePolicy:(BOOL)approvePolicy;
-- (void)logout SWIFT_DEPRECATED_MSG("If using Client Session ID, use `setClientSessionId(_:callback:)` instead.");
+- (void)setApprovePolicy:(BOOL)approvePolicy SWIFT_DEPRECATED_MSG("Use `setApprovePolicy(_:success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
+- (void)logout SWIFT_DEPRECATED_MSG("Use `logout(success:failure:)` instead, or `setClientSessionId(_:success:failure:)` if you manage client session ids. It reports NOT_INITIALIZED and the policy error like Android.");
 /// checking if our status isApprovePolicy
 ///
 /// returns:
@@ -1148,8 +1177,8 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 ///   <li>
 ///   </li>
 /// </ul>
-- (void)askPaygilantPermissions;
-- (void)setClientSessionId:(NSString * _Nonnull)clientSessionId callback:(void (^ _Nonnull)(NSString * _Nonnull))callback;
+- (void)askPaygilantPermissions SWIFT_DEPRECATED_MSG("Use `askPaygilantPermissions(success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
+- (void)setClientSessionId:(NSString * _Nonnull)clientSessionId callback:(void (^ _Nonnull)(NSString * _Nonnull))callback SWIFT_DEPRECATED_MSG("Use `setClientSessionId(_:success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.");
 /// Starts the user verification flow. Throws on precondition failures.
 /// \param viewController the UIViewController to present the WebView/ASWebAuthenticationSession.
 ///
@@ -1168,10 +1197,29 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) PaygilantManager * _No
 ///     <code>PaygilantError.ERROR_CONNECTION </code>if setApprovePolicy method to true.
 ///   </li>
 ///   <li>
-///     <code>PaygilantError.USER_ID_IS_EMPTY </code>if userId is empty.
+///     <code>PaygilantError.USER_ID_IS_EMPTY </code>if userId is nil or empty.
+///   </li>
+///   <li>
+///     <code>PaygilantError.NOT_INITIALIZED</code> if <code>setup</code> was not called yet.
 ///   </li>
 /// </ul>
-- (BOOL)startUserVerificationFrom:(UIViewController * _Nonnull)viewController userId:(NSString * _Nonnull)userId error:(NSError * _Nullable * _Nullable)error callback:(void (^ _Nonnull)(BOOL))callback;
+- (BOOL)startUserVerificationFrom:(UIViewController * _Nonnull)viewController userId:(NSString * _Nullable)userId error:(NSError * _Nullable * _Nullable)error callback:(void (^ _Nonnull)(BOOL))callback;
+@end
+
+@class NSError;
+@interface PaygilantManager (SWIFT_EXTENSION(PaygilantSDK))
+/// true after <code>setup</code> ran with a non-empty server URL.
+@property (nonatomic, readonly) BOOL isInitialized;
+/// Marks the privacy policy as approved. Needs <code>setup</code> first: it also starts the first session and the permission request.
+- (void)setApprovePolicy:(BOOL)approvePolicy success:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Asks the Paygilant permissions. With the policy not approved the request waits until it is approved, like before.
+- (void)askPaygilantPermissionsWithSuccess:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Starts a new session. Fails with the policy error when the policy is not approved.
+- (void)logoutWithSuccess:(void (^ _Nonnull)(void))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Returns the session id in <code>success</code>. A connection problem still arrives in <code>success</code> as <code>no_session_id</code>.
+- (void)getSessionIdWithSuccess:(void (^ _Nonnull)(NSString * _Nonnull))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
+/// Sends the client session id and returns the validated session id in <code>success</code> (<code>no_session_id</code> on a problem).
+- (void)setClientSessionId:(NSString * _Nonnull)clientSessionId success:(void (^ _Nonnull)(NSString * _Nonnull))success failure:(void (^ _Nonnull)(NSError * _Nonnull))failure;
 @end
 
 #endif // defined(__OBJC__)

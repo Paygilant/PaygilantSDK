@@ -40,7 +40,15 @@ import _SwiftConcurrencyShims
   case SET_APPROVE_POLICY_METHOD_TO_TRUE
   case ERROR_CONNECTION
   case USER_ID_IS_EMPTY
+  case NOT_INITIALIZED
   public var description: Swift.String {
+    get
+  }
+  public var code: Swift.String {
+    get
+  }
+  public static let codeKey: Swift.String
+  public var asNSError: Foundation.NSError {
     get
   }
   public init?(rawValue: Swift.Int)
@@ -49,6 +57,11 @@ import _SwiftConcurrencyShims
     get
   }
   public var rawValue: Swift.Int {
+    get
+  }
+}
+extension PaygilantSDK.PaygilantError : Foundation.LocalizedError {
+  public var errorDescription: Swift.String? {
     get
   }
 }
@@ -61,15 +74,29 @@ import _SwiftConcurrencyShims
   @objc public func setup(serverUrl: Swift.String, clientSessionId: Swift.String? = nil, toAskPermissions: Swift.Bool, success: @escaping () -> Swift.Void, failure: @escaping (Swift.String) -> Swift.Void)
   @objc public func setup(serverUrl: Swift.String, clientSessionId: Swift.String? = nil, success: @escaping () -> Swift.Void, failure: @escaping (Swift.String) -> Swift.Void)
   @objc deinit
+  @available(*, deprecated, message: "Use `getSessionId(success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.")
   @objc public func getSessionId(sessionIdCallback: @escaping (Swift.String) -> Swift.Void)
+  @available(*, deprecated, message: "Use `setApprovePolicy(_:success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.")
   @objc public func setApprovePolicy(_ approvePolicy: Swift.Bool = true)
-  @available(*, deprecated, message: "If using Client Session ID, use `setClientSessionId(_:callback:)` instead.")
+  @available(*, deprecated, message: "Use `logout(success:failure:)` instead, or `setClientSessionId(_:success:failure:)` if you manage client session ids. It reports NOT_INITIALIZED and the policy error like Android.")
   @objc public func logout()
   @objc public func isApprovePolicy() -> Swift.Bool
   @objc public static func isApprovePolicy() -> Swift.Bool
+  @available(*, deprecated, message: "Use `askPaygilantPermissions(success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.")
   @objc public func askPaygilantPermissions()
+  @available(*, deprecated, message: "Use `setClientSessionId(_:success:failure:)` instead. It reports NOT_INITIALIZED and the policy error like Android.")
   @objc public func setClientSessionId(_ clientSessionId: Swift.String, callback: @escaping (Swift.String) -> Swift.Void)
-  @objc public func startUserVerification(from viewController: UIKit.UIViewController, userId: Swift.String, callback: @escaping (Swift.Bool) -> Swift.Void) throws
+  @objc public func startUserVerification(from viewController: UIKit.UIViewController, userId: Swift.String?, callback: @escaping (Swift.Bool) -> Swift.Void) throws
+}
+extension PaygilantSDK.PaygilantManager {
+  @objc dynamic public var isInitialized: Swift.Bool {
+    @objc get
+  }
+  @objc dynamic public func setApprovePolicy(_ approvePolicy: Swift.Bool, success: @escaping () -> Swift.Void, failure: @escaping (Foundation.NSError) -> Swift.Void)
+  @objc dynamic public func askPaygilantPermissions(success: @escaping () -> Swift.Void, failure: @escaping (Foundation.NSError) -> Swift.Void)
+  @objc dynamic public func logout(success: @escaping () -> Swift.Void, failure: @escaping (Foundation.NSError) -> Swift.Void)
+  @objc dynamic public func getSessionId(success: @escaping (Swift.String) -> Swift.Void, failure: @escaping (Foundation.NSError) -> Swift.Void)
+  @objc dynamic public func setClientSessionId(_ clientSessionId: Swift.String, success: @escaping (Swift.String) -> Swift.Void, failure: @escaping (Foundation.NSError) -> Swift.Void)
 }
 @objc public enum CrossPlatformType : Swift.Int {
   case reactNative
